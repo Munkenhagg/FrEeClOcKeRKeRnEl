@@ -317,9 +317,11 @@ if ARM_MODCLOCK
 # Munkenhagg patch
 
 config MUNKENHAGG_CPU_PRIME_OC_LEVEL
-	int "Prime core overclock for prime cores. use this instea dof editing MAX_FREQ_PRIME directly"
+	int "Prime core overclock for prime cores. use this instead of editing MAX_FREQ_PRIME directly. 0 = no overclock, 1 = 2808Mhz, 2 = 2912Mhz, 3 = 3016Mhz"
 	range 0 3
 	default 3
+
+# Munkenhagg patch
 
 config MAX_FREQ_BIG
 	int "Default maximum frequency big core"
@@ -345,6 +347,8 @@ config MIN_FREQ_LITTLE
 	help
         Underclock little core exynos9820.
 
+# Munkenhagg patch
+
 config MAX_FREQ_PRIME
 	int "Default maximum frequency prime core "
 	default 2730000 if MUNKENHAGG_CPU_PRIME_OC_LEVEL = 0
@@ -354,6 +358,8 @@ config MAX_FREQ_PRIME
 	default 2730000
 	help
 	Overclock prime core exynos9820.
+
+# Munkenhagg patch
 
 config MIN_FREQ_PRIME
 	int "Default minimum frequency prime core"

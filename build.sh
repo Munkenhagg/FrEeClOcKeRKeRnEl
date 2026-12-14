@@ -139,8 +139,7 @@ package_kernel() {
     zip -r9 "$zip_name" * -x .git\* README.md\* > /dev/null
 
     if [ -f "$zip_name" ]; then
-        mkdir -p "$release_subdir"
-        mv "$zip_name" "$release_subdir/"
+        mv "$zip_name" ..
         echo "✅ Packaged $zip_name successfully."
         rm -f Image
     else

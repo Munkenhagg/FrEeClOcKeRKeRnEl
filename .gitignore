@@ -133,6 +133,7 @@ dtb-gpu-patch/*
 # Fix built stuff being committed
 out/
 releases/
+*.zip
 
 # Fix downloaded stuff being committed
 AnyKernel/
