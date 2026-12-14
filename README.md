@@ -44,7 +44,7 @@ make -j$(nproc) O=out/<device_codename>/ LLVM=1 CONFIG_SHELL="$PREFIX/bin/bash"
 
 ```
 
-Where you replce `<device_codename>` with the codename of your phone (e.g. `beyond1lte`)
+Where you replace `<device_codename>` with the codename of your phone (e.g. `beyond1lte`)
 and O= can be wherever you want the output files to end up. 
 
 To then package the kernel if you used the manual way, use the [package.sh script](package.sh) and provide the O= directory you used
@@ -56,6 +56,17 @@ After the kernel is installed, you can use the DTB patcher to actually unlock th
 ```Shell
 su -c "bash scripts/patch-on-device-dtb.sh"
 ```
+
+
+## CREDITS
+
+[LeDrew2017](https://github.com/LeDrew2017) - Original discovery of FrEeRuNnErKeRnEl
+
+[Project-Mattrix-New](https://github.com/Project-Matrixx-New) - Kernel source code
+
+[sidex15](https://github.com/sidex15) - susfs4ksu
+
+[Lordify97](https://github.com/Lordify97) - AnyKernel3
 
 ---
 
