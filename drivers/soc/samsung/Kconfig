@@ -267,3 +267,24 @@ config STATE_NOTIFIER
 	default n
 
 endif
+
+
+# Munkenhagg patch
+
+config EXYNOS982X_MUNKENHAGG_GPU_OC
+	bool "Overclock exynos 982x gpu with munkenhagg mod"
+	default y
+
+# khz
+
+config MAX_GPU_FREQ_OC_KHZ
+	int "G3D max frequency. please match to gpu.conf for dtb patch"
+	depends on EXYNOS982X_MUNKENHAGG_GPU_OC
+	default 858000
+
+# microvolt
+
+config MAX_GPU_FREQ_OC_UV
+	int "G3D voltage for OC frequency in microvolts"
+	depends on EXYNOS982X_MUNKENHAGG_GPU_OC
+	default 887500

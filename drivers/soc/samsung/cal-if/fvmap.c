@@ -600,6 +600,16 @@ static void fvmap_copy_from_sram(void)
 
 			new->table[j].rate = old->table[j].rate;
 			new->table[j].volt = old->table[j].volt;
+
+			// Munkenhagg patch
+			#ifdef CONFIG_EXYNOS982X_MUNKENHAGG_GPU_OC
+			if (j == 0 && strcmp(vclk->name, "dvfs_g3d") == 0) {
+				new->table[j].rate = CONFIG_MAX_GPU_FREQ_OC_KHZ;
+				new->table[j].volt = CONFIG_MAX_GPU_FREQ_OC_UV;
+			}
+			#endif
+			// Munkenhagg patch
+
 			pr_info("  lv : [%7d], volt = %d uV (%d %%) \n",
 				new->table[j].rate, new->table[j].volt,
 				volt_offset_percent);

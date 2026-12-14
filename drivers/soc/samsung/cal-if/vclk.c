@@ -473,6 +473,15 @@ static int vclk_get_dfs_info(struct vclk *vclk)
 
 	for (i = 0; i < vclk->num_rates; i++) {
 		vclk->lut[i].rate = dvfs_domain->list_level[i].level;
+
+		// Munkenhagg gpu patch
+		#ifdef CONFIG_EXYNOS982X_MUNKENHAGG_GPU_OC
+		if (i == 0 && strcmp(vclk->name, "dvfs_g3d") == 0) {
+			vclk->lut[i].rate = CONFIG_MAX_GPU_FREQ_OC_KHZ;
+		}
+		#endif
+		// Munkenhagg gpu patch
+
 		params = kcalloc(vclk->num_list, sizeof(int), GFP_KERNEL);
 		if (!params) {
 			ret = -EVCLKNOMEM;
@@ -610,6 +619,7 @@ static int vclk_get_asv_info(struct vclk *vclk)
 		vclk->resume_freq = domain->level_list[table->resume_level_idx] * 1000;
 	else
 		vclk->resume_freq = -1;
+
 
 minmax_skip:
 	pr_debug("   num_rates    : %7d\n", vclk->num_rates);

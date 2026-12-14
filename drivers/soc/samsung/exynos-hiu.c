@@ -554,6 +554,18 @@ static int exynos_hiu_update_data(struct cpufreq_policy *policy)
 	data->clipped_freq = data->boost_max;
 	hiu_stats_create_table(policy);
 
+	// Munkenhagg patch
+	if (data->stats) {
+		unsigned int i, top = 0;
+
+		for (i = 0; i < data->stats->last_level; i++)
+			top = max(top, data->stats->freq_table[i]);
+		if (top) {
+			data->clipped_freq = top;
+		}
+	}
+	// Munkenhagg patch
+
 	__exynos_hiu_update_data(policy);
 
 	data->enabled = true;
