@@ -9,6 +9,8 @@
  * 2 of the Licence, or (at your option) any later version.
  */
 
+#define __EXPORTED_HEADERS__
+
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>

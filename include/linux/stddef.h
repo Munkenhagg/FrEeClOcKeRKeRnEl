@@ -7,10 +7,13 @@
 #undef NULL
 #define NULL ((void *)0)
 
+#ifndef __bool_true_false_are_defined
 enum {
-	false	= 0,
-	true	= 1
+	false   = 0,
+	true    = 1
 };
+#define __bool_true_false_are_defined 1
+#endif
 
 #undef offsetof
 #ifdef __compiler_offsetof

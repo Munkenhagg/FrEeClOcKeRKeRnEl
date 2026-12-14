@@ -7,15 +7,13 @@ KERNEL_DIR="$(pwd)"
 OUT_BASE="$KERNEL_DIR/out"
 AK3_DIR="$KERNEL_DIR/AnyKernel"
 AK3_REPO="https://github.com/Lordify97/Anykernel.git"
-TOOLCHAIN_DIR="/home/$USER/Android/ToolChain/ZyClang-23/"
-GITHUB_REPO="git@github.com:LeDrew2017/FreeRunnerKernel.git"
 RELEASE_DIR="$KERNEL_DIR/releases"
 
 export PATH="$TOOLCHAIN_DIR/bin:$PATH"
 export ARCH=arm64
 export SUBARCH=arm64
-export KBUILD_BUILD_USER="Lordify"
-export KBUILD_BUILD_HOST="Meow"
+export KBUILD_BUILD_USER="Munkenhagg"
+export KBUILD_BUILD_HOST="github"
 
 if command -v ccache &> /dev/null; then
     export CC="ccache clang"
@@ -80,7 +78,7 @@ build_device() {
 
     echo -e "\n🔧 Starting build for: $device"
 
-    make -C "$KERNEL_DIR" O="$out_dir" "$defconfig" LLVM=1
+    make -C "$KERNEL_DIR" V=1 O="$out_dir" "$defconfig" LLVM=1 CONFIG_SHELL="/data/data/com.termux/files/usr/bin/bash"
 
     # Merge NetHunter config fragment on top of defconfig, overriding any conflicts
     if [ "$USE_NETHUNTER" = true ]; then
@@ -93,10 +91,10 @@ build_device() {
         echo "✅ NetHunter config merged."
     fi
 
-    make -C "$KERNEL_DIR" O="$out_dir" olddefconfig LLVM=1
+    make -C "$KERNEL_DIR" V=1 O="$out_dir" olddefconfig LLVM=1 CONFIG_SHELL="/data/data/com.termux/files/usr/bin/bash"
 
     local build_start=$(date +%s)
-    make -C "$KERNEL_DIR" O="$out_dir" -j"$(nproc)" LLVM=1
+    make -C "$KERNEL_DIR" O="$out_dir" -j8 LLVM=1 CONFIG_SHELL="/data/data/com.termux/files/usr/bin/bash"
     local build_end=$(date +%s)
     local duration=$((build_end - build_start))
 
@@ -135,7 +133,7 @@ package_kernel() {
         version_suffix="${version_suffix}-NetHunter"
     fi
 
-    local zip_name="FrEeRuNnErKeRnEl-${device}-${kernel_version}${version_suffix}-Anykernel3.zip"
+    local zip_name="FrEeClOcKeRKeRnEl-${device}-${kernel_version}${version_suffix}-Anykernel3.zip"
     echo "📦 Creating AnyKernel zip: $zip_name..."
     sed -i "/device.name1=.*/c\device.name1=$device" $AK3_DIR/anykernel.sh
     zip -r9 "$zip_name" * -x .git\* README.md\* > /dev/null
@@ -415,6 +413,8 @@ main() {
     else
         echo -e "\n🎉 Build complete for selected devices."
     fi
+	echo "MUNKENHAGG PATCH"
+	echo "For gpu overclock to work, you will need to flash the DTB image aswell. this kernel source has different devicetrees from the stock. therefor you need to patch it and flash instead. execute scripts/patch-on-device-dtb.sh if you currently have root, or when you boot the device with the rooted kernel to make gpu overclock effective."
 }
 
 main "$@"

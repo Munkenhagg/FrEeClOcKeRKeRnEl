@@ -124,3 +124,15 @@ all.config
 
 # fetched Android config fragments
 kernel/configs/android-*.cfg
+
+# Munkenhagg
+# dtb patcher output images
+
+dtb-gpu-patch/*
+!dtb-gpu-patch/gpu.conf
+# Fix built stuff being committed
+out/
+releases/
+
+# Fix downloaded stuff being committed
+AnyKernel/

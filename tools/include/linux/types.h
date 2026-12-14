@@ -27,8 +27,8 @@ typedef enum {
  * typedef __u64 u64;
  * typedef __s64 s64;
  */
-typedef uint64_t u64;
-typedef int64_t s64;
+typedef unsigned long long u64;
+typedef signed long long s64;
 
 typedef __u32 u32;
 typedef __s32 s32;

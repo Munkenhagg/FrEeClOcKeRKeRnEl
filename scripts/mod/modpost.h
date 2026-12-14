@@ -44,6 +44,15 @@
 #define ELF_ST_BIND ELF64_ST_BIND
 #define ELF_ST_TYPE ELF64_ST_TYPE
 
+
+/* fix for Termux elf.h circular macros */
+#undef ELF32_ST_TYPE
+#define ELF32_ST_TYPE(x) ((x) & 0xf)
+#undef ELF64_ST_TYPE
+#define ELF64_ST_TYPE(x) ((x) & 0xf)
+#undef ELF64_ST_BIND
+#define ELF64_ST_BIND(x) ((x) >> 4)
+
 #define Elf_Rel     Elf64_Rel
 #define Elf_Rela    Elf64_Rela
 #define ELF_R_SYM   ELF64_R_SYM
