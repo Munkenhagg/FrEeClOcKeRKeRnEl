@@ -12,7 +12,7 @@ Adjustable GPU overclock by injecting a custom frequency and voltage, verfied by
 
 Modified build script, to be cleaner as it was originally written by AI. will be completely rewritten in future
 
-A [DTB image patcher](scripts/patch-on-device/dtb.conf), as the device tree does not quite match the stock device tree blob correctly
+A [DTB image patcher](scripts/patch-on-device-dtb.sh), as the device tree does not quite match the stock device tree blob correctly
 
 
 ## Mod configuration
